@@ -8,8 +8,9 @@
    活跃事务id的数组需要逆序排序， 从活跃事务id的数组中进行二分法查找；<br>
 
    是否可以参考ORACLE的ITL机制？ <br>
-   RCR下，如果ITL被重用了，则需要把SCN写入到row中。当查询时，如果ITL被重用了，先比较查询SCN和row中SCN，如果大于则直接读取，否则在UNDO中查找对应的版本数据。<br>
+   RCR下，如果ITL被重用了，则需要把事务commit的SCN写入到row中。当查询时，如果ITL被重用了，先比较查询SCN和row中SCN，如果大于则直接读取，否则在UNDO中查找对应的版本数据。<br>
    PCR下，如果ITL被重用了，当查询SCN大于此PAGE所有的ITL的SCN时，直接读取数据，否则在UNDO中查找对应的版本数据。<br>
+
    疑问：当ITL被重用时，即使获取最新的row，PCR也比RCR更大概率需要从UNDO中恢复事务信息和数据？
 
 
