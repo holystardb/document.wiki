@@ -16,7 +16,9 @@
    疑问2：select from t as of timestamp where a = 1， 查询历史快照时，索引是怎么生效的？
          索引的page上都是最新的版本数据，如果根据最新版本的b+tree查找，可能找不到数据
 
-
+   疑问3：scn是几个字节？ <br>
+       SCN是一个6字节（48bit）的数字，其值为281,474,976,710,656（2^48） <br>
+       Oracle在内部控制每秒增减的SCN不超过 16K，按照这样计算，这个数值可以使用大约544年
 
 # 资料
 https://my.oschina.net/alchemystar/blog/1927425 <br>
