@@ -20,6 +20,16 @@
        SCN是一个6字节（48bit）的数字，其值为281,474,976,710,656（2^48） <br>
        Oracle在内部控制每秒增减的SCN不超过 16K，按照这样计算，这个数值可以使用大约544年
 
+2、非key值修改时，不能In Place Update
+   ORACLE在此场景只会发生行链接，迁移的工作比较小，但浪费存储空间
+
+
+3、行锁和表锁
+   InnoDB同构内存维护，ORACLE通过ITL；
+   二级索引上有锁吗？
+
+
+
 # 资料
 https://my.oschina.net/alchemystar/blog/1927425 <br>
 https://yq.aliyun.com/articles/249258?spm=a2c4e.11163080.searchblog.58.3ecf2ec1EUi2Fk <br>
