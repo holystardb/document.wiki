@@ -28,7 +28,12 @@
    InnoDB同构内存维护，ORACLE通过ITL；
    二级索引上有锁吗？
 
+4、ORACLE的hugepage作用是什么？
 
+5、ORACLE undo
+1）undo_retention控制事务提交后undo信息保留的时间
+2）当事务提交后，回滚段事务表标记该事务为非活动。 
+   疑问：回滚段事务表是什么，怎么标记？
 
 # 资料
 https://my.oschina.net/alchemystar/blog/1927425 <br>
